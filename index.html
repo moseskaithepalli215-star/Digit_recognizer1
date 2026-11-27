@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digit Sketchpad Recognizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <p class="eyebrow">AI &amp; MACHINE LEARNING PROJECT</p>
+            <h1>Digit Sketchpad</h1>
+            <p class="subtitle">Draw a number from 0 to 9 and let the model recognize it.</p>
+        </header>
+
+        {% if not model_ready %}
+        <div class="notice">
+            The model is not trained yet. In your terminal, run
+            <code>python train_model.py</code>, then refresh this page.
+        </div>
+        {% endif %}
+
+        <section class="workspace">
+            <div class="drawing-panel">
+                <div class="panel-heading">
+                    <h2>Draw here</h2>
+                    <span class="hint">Use your mouse or finger</span>
+                </div>
+                <canvas id="canvas" width="280" height="280"
+                        aria-label="Drawing canvas"></canvas>
+                <div class="actions">
+                    <button id="clear" class="button secondary" type="button">Clear</button>
+                    <button id="predict" class="button primary" type="button">Predict digit</button>
+                </div>
+                <p id="status" class="status" aria-live="polite">Ready when you are.</p>
+            </div>
+
+            <div class="results-panel">
+                <h2>Prediction</h2>
+                <div class="prediction-card">
+                    <span class="prediction-label">Recognized digit</span>
+                    <strong id="result">—</strong>
+                </div>
+                <div class="probability-heading">
+                    <h3>Class probabilities</h3>
+                    <span>0–9</span>
+                </div>
+                <div id="probabilities" class="probabilities">
+                    <p class="empty-state">Draw a digit to see the model's confidence scores.</p>
+                </div>
+            </div>
+        </section>
+        <footer>Built with HTML, CSS, JavaScript, Flask and TensorFlow · MNIST</footer>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
